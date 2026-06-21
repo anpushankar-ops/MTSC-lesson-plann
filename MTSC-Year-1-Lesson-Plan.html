@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Year 1 Lesson Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --tamil-red: #C0392B;
+    --tamil-gold: #D4A017;
+    --tamil-deep: #1a1a2e;
+    --tamil-surface: #f8f6f2;
+    --tamil-card: #ffffff;
+    --term1: #7B3F00;
+    --term2: #1A5276;
+    --term3: #145A32;
+    --term4: #4A235A;
+    --text-main: #1a1a2e;
+    --text-muted: #6b7280;
+    --border: #e5e1d8;
+    --check-done: #27ae60;
+    --radius: 10px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--tamil-surface);
+    color: var(--text-main);
+    min-height: 100vh;
+  }
+
+  .header {
+    background: var(--tamil-deep);
+    color: white;
+    padding: 28px 24px 20px;
+    text-align: center;
+  }
+
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-bottom: 4px;
+  }
+
+
+  .header h1 {
+    font-family: 'Noto Sans Tamil', sans-serif;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+
+  .header-sub {
+    font-size: 13px;
+    color: #a8a8c0;
+    margin-top: 2px;
+  }
+
+  .teacher-bar {
+    background: white;
+    border-bottom: 1px solid var(--border);
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .teacher-bar label {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  .teacher-bar input {
+    flex: 1;
+    min-width: 180px;
+    max-width: 300px;
+    padding: 8px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: 'Inter', sans-serif;
+    color: var(--text-main);
+    background: var(--tamil-surface);
+    transition: border-color 0.15s;
+    outline: none;
+  }
+
+  .teacher-bar input:focus {
+    border-color: var(--tamil-red);
+  }
+
+  .teacher-greeting {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--tamil-deep);
+    display: none;
+  }
+
+  .progress-strip {
+    background: var(--tamil-deep);
+    padding: 10px 24px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .progress-label {
+    font-size: 12px;
+    color: #a8a8c0;
+    white-space: nowrap;
+  }
+
+  .progress-bar-bg {
+    flex: 1;
+    height: 6px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    background: var(--tamil-gold);
+    border-radius: 99px;
+    transition: width 0.4s ease;
+  }
+
+  .progress-pct {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--tamil-gold);
+    min-width: 36px;
+    text-align: right;
+  }
+
+  .main {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 24px 16px 60px;
+  }
+
+  .term-block {
+    margin-bottom: 28px;
+  }
+
+  .term-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    padding: 0 2px;
+  }
+
+  .term-badge {
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    color: white;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .term-progress-text {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-left: auto;
+  }
+
+  .week-card {
+    background: var(--tamil-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 8px;
+    overflow: hidden;
+    transition: box-shadow 0.15s;
+  }
+
+  .week-card.all-done {
+    border-color: #a8e6bc;
+    background: #f0fbf4;
+  }
+
+  .week-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 16px;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .week-number {
+    font-size: 11px;
+    font-weight: 600;
+    color: white;
+    padding: 3px 8px;
+    border-radius: 5px;
+    min-width: 54px;
+    text-align: center;
+  }
+
+  .week-title {
+    flex: 1;
+    font-family: 'Noto Sans Tamil', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-main);
+  }
+
+  .week-title.done {
+    color: var(--check-done);
+  }
+
+  .week-meta {
+    font-size: 11px;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  .week-chevron {
+    font-size: 11px;
+    color: var(--text-muted);
+    transition: transform 0.2s;
+  }
+
+  .week-card.open .week-chevron { transform: rotate(180deg); }
+
+  .week-body {
+    display: none;
+    border-top: 1px solid var(--border);
+    padding: 0;
+  }
+
+  .week-card.open .week-body { display: block; }
+
+  .task-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 11px 16px;
+    border-bottom: 1px solid var(--border);
+    transition: background 0.1s;
+    cursor: pointer;
+  }
+
+  .task-row:last-child { border-bottom: none; }
+
+  .task-row:hover { background: #f8f8fb; }
+
+  .task-row.checked { background: #f0fbf4; }
+
+  .task-check {
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--border);
+    border-radius: 5px;
+    flex-shrink: 0;
+    margin-top: 1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+    background: white;
+  }
+
+  .task-row.checked .task-check {
+    background: var(--check-done);
+    border-color: var(--check-done);
+  }
+
+  .task-check-mark {
+    color: white;
+    font-size: 13px;
+    display: none;
+  }
+
+  .task-row.checked .task-check-mark { display: block; }
+
+  .task-text {
+    flex: 1;
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--text-main);
+  }
+
+  .task-row.checked .task-text {
+    color: var(--text-muted);
+    text-decoration: line-through;
+  }
+
+  .task-category {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 4px;
+    white-space: nowrap;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .cat-topic { background: #e8eaf6; color: #3949ab; }
+  .cat-outcomes { background: #e8f5e9; color: #2e7d32; }
+  .cat-class { background: #fff3e0; color: #e65100; }
+  .cat-hw { background: #fce4ec; color: #c62828; }
+  .cat-special { background: #f3e5f5; color: #6a1b9a; }
+
+  .reset-btn {
+    background: none;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    padding: 7px 14px;
+    font-size: 12px;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .reset-btn:hover {
+    border-color: var(--tamil-red);
+    color: var(--tamil-red);
+  }
+
+  .share-note {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    margin-bottom: 20px;
+    font-size: 13px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .share-note-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+
+  @media (max-width: 600px) {
+    .teacher-bar { padding: 12px 16px; }
+    .header { padding: 20px 16px 16px; }
+    .header h1 { font-size: 18px; }
+    .week-title { font-size: 13px; }
+    .task-category { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-top">
+    <h1>Year 1 Lesson Plan</h1>
+  </div>
+  <div class="header-sub">ஆண்டு 1 — பாடத்திட்ட முன்னேற்ற பட்டியல் &nbsp;|&nbsp; Year 1 Curriculum Checklist</div>
+</div>
+
+<div class="teacher-bar">
+  <label for="teacher-name">ஆசிரியர் பெயர் / Teacher name:</label>
+  <input type="text" id="teacher-name" placeholder="உங்கள் பெயரை உள்ளிடவும்..." autocomplete="off">
+  <span class="teacher-greeting" id="teacher-greeting"></span>
+  <button class="reset-btn" onclick="resetAll()">Reset all</button>
+</div>
+
+<div class="progress-strip">
+  <span class="progress-label" id="progress-label">0 of 0 tasks complete</span>
+  <div class="progress-bar-bg">
+    <div class="progress-bar-fill" id="progress-fill" style="width:0%"></div>
+  </div>
+  <span class="progress-pct" id="progress-pct">0%</span>
+</div>
+
+<div class="main" id="main-content"></div>
+
+<script>
+const CURRICULUM = [
+  {
+    term: 1,
+    termLabel: "தவணை 1 (Term 1)",
+    termColor: "#7B3F00",
+    weeks: [
+      {
+        id: "w01", num: "வாரம் 1", title: "வா வா தம்பி",
+        tasks: [
+          { id: "w01_t", cat: "topic", text: "பாடநூல் பக்கம் 6-7" },
+          { id: "w01_o", cat: "outcomes", text: "கற்றல்: 'வா', 'தா' கட்டளைகளைப் புரிந்துகொள்ளுதல்; உயிரெழுத்துகள் 'அ', 'ஆ' எழுதுதல்" },
+          { id: "w01_c", cat: "class", text: "வகுப்பு: 'வா வா தம்பி' பாடலைப் பாடுதல்; 'அ', 'ஆ' பயிற்சி (பக் 7)" },
+          { id: "w01_h", cat: "hw", text: "வீட்டுப்பாடம் (15 நிமிடம்): 'அ', 'ஆ' 5 முறை எழுதுதல்; அம்மா படத்தை வரைந்து வண்ணம் தீட்டுதல்" }
+        ]
+      },
+      {
+        id: "w02", num: "வாரம் 2", title: "அம்மா அப்பா",
+        tasks: [
+          { id: "w02_t", cat: "topic", text: "பாடநூல் பக்கம் 8-9" },
+          { id: "w02_o", cat: "outcomes", text: "கற்றல்: 'அம்மா', 'அப்பா' சொற்கள்; மரியாதையாக 'வாருங்கள்', 'தாருங்கள்' பேசுதல்; 'இ', 'ஈ' எழுதுதல்" },
+          { id: "w02_c", cat: "class", text: "வகுப்பு: உரையாடல் பயிற்சி; பயிற்சி நூலில் சொற்களை நிரப்புதல் (பக் 10-12)" },
+          { id: "w02_h", cat: "hw", text: "வீட்டுப்பாடம் (15 நிமிடம்): வீட்டில் பெரியவர்களை 'வாருங்கள்' எனத் தமிழில் அழைத்துப் பழகுதல்" }
+        ]
+      },
+      {
+        id: "w03", num: "வாரம் 3", title: "கண்ணா புத்தகம் எடு",
+        tasks: [
+          { id: "w03_t", cat: "topic", text: "பாடநூல் பக்கம் 10-11" },
+          { id: "w03_o", cat: "outcomes", text: "கற்றல்: வகுப்பறைப் பொருள்கள் (புத்தகம், பாடம்); 'உ', 'ஊ' எழுதுதல்" },
+          { id: "w03_c", cat: "class", text: "வகுப்பு: 'புத்தகம் எடு', 'பாடம் படி' என ஆசிரியர் கூற மாணவர்கள் செயல்படுதல்" },
+          { id: "w03_h", cat: "hw", text: "வீட்டுப்பாடம் (15 நிமிடம்): புத்தகம் வரைந்து 'உ', 'ஊ' மூன்று முறை எழுதுதல்" }
+        ]
+      },
+      {
+        id: "w04", num: "வாரம் 4", title: "பாடு பாமா பாடு",
+        tasks: [
+          { id: "w04_t", cat: "topic", text: "பாடநூல் பக்கம் 12-13" },
+          { id: "w04_o", cat: "outcomes", text: "கற்றல்: 'பாடு', 'ஆடு' போன்ற செயல் சொற்கள்; 'எ', 'ஏ' எழுதுதல்" },
+          { id: "w04_c", cat: "class", text: "வகுப்பு: நடனம் மற்றும் பாடல்; பயிற்சி நூலில் சொற்களை நிரப்புதல் (பக் 18)" },
+          { id: "w04_h", cat: "hw", text: "வீட்டுப்பாடம் (15 நிமிடம்): 'எ', 'ஏ' எழுத்துகளை 5 முறை எழுதிப் பழகுதல்" }
+        ]
+      },
+      {
+        id: "w05", num: "வாரம் 5", title: "அண்ணா அக்கா",
+        tasks: [
+          { id: "w05_t", cat: "topic", text: "பாடநூல் பக்கம் 14-15" },
+          { id: "w05_o", cat: "outcomes", text: "கற்றல்: 'அண்ணா', 'அக்கா' உறவுப்பெயர்கள்; பன்மை வினைகள்; 'ஐ', 'ஒ', 'ஓ', 'ஒள' எழுதுதல்" },
+          { id: "w05_c", cat: "class", text: "வகுப்பு: குடும்பப் படங்களைக் காட்டி உறவுகளைத் தமிழில் கூறுதல்" },
+          { id: "w05_h", cat: "hw", text: "வீட்டுப்பாடம் (15 நிமிடம்): குடும்ப உறவு Flashcards உருவாக்குதல்" }
+        ]
+      },
+      {
+        id: "w06", num: "வாரம் 6", title: "சொல் தம்பி",
+        tasks: [
+          { id: "w06_t", cat: "topic", text: "பாடநூல் பக்கம் 16-17" },
+          { id: "w06_o", cat: "outcomes", text: "கற்றல்: தன்னை அறிமுகம் செய்தல் ('உன் பெயர் என்ன?'); மெய்யெழுத்துகள் 'க்', 'ங்', 'ச்' எழுதுதல்" },
+          { id: "w06_c", cat: "class", text: "வகுப்பு: வட்டத்தில் பந்தைப் பரிமாறி பெயர் கேட்கும் விளையாட்டு" },
+          { id: "w06_h", cat: "hw", text: "வீட்டுப்பாடம் (15 நிமிடம்): வீட்டில் 3 பேரிடம் 'உன் பெயர் என்ன?' என்று தமிழில் கேட்பது" }
+        ]
+      },
+      {
+        id: "w07", num: "வாரம் 7", title: "அக்கா தங்கை",
+        tasks: [
+          { id: "w07_t", cat: "topic", text: "பாடநூல் பக்கம் 18-19" },
+          { id: "w07_o", cat: "outcomes", text: "கற்றல்: 'நானும்', 'நீயும்' சொற்கள்; மெய்யெழுத்துகள் 'ஞ்', 'ட்', 'ண்' எழுதுதல்" },
+          { id: "w07_c", cat: "class", text: "வகுப்பு: நண்பர்களைச் சுட்டிக்காட்டி 'நானும் நீயும்...' எனப் பேசுதல்" },
+          { id: "w07_h", cat: "hw", text: "வீட்டுப்பாடம் (15 நிமிடம்): 'ஞ்', 'ட்', 'ண்' எழுத்துகளை எழுதுதல்" }
+        ]
+      },
+      {
+        id: "w08", num: "வாரம் 8", title: "உங்கள் பெயர் என்ன",
+        tasks: [
+          { id: "w08_t", cat: "topic", text: "பாடநூல் பக்கம் 20-21" },
+          { id: "w08_o", cat: "outcomes", text: "கற்றல்: பெரியவர்களிடம் மரியாதையாக கேட்டல்; 'த்', 'ந்', 'ப்' எழுதுதல்" },
+          { id: "w08_c", cat: "class", text: "வகுப்பு: 'உன்' மற்றும் 'உங்கள்' பயன்பாட்டைப் பிரித்து அறிதல் (பக் 29)" },
+          { id: "w08_h", cat: "hw", text: "வீட்டுப்பாடம் (15 நிமிடம்): Quizlet செயலியில் மரியாதைச் சொற்கள் பயிற்சி" }
+        ]
+      },
+      {
+        id: "w09", num: "வாரம் 9", title: "📝 தவணை 1 மீட்டல் (Revision Week)",
+        tasks: [
+          { id: "w09_t", cat: "topic", text: "மீட்டல் வாரங்கள் 1–8" },
+          { id: "w09_o", cat: "outcomes", text: "கற்றல்: கற்ற சொற்கள் மற்றும் எழுத்துகளை மீள்பார்வை செய்தல்" },
+          { id: "w09_c", cat: "class", text: "வகுப்பு: பயிற்சி நூலில் 'மீட்டற் பயிற்சி 1' (பக் 34-35) நிறைவு செய்தல்" },
+          { id: "w09_h", cat: "hw", text: "வீட்டுப்பாடம்: விடுமுறை! தமிழில் பேச மட்டும் ஊக்குவிக்கவும்" }
+        ]
+      }
+    ]
+  },
+  {
+    term: 2,
+    termLabel: "தவணை 2 (Term 2)",
+    termColor: "#1A5276",
+    weeks: [
+      {
+        id: "w10", num: "வாரம் 10", title: "🌟 தமிழ் புத்தாண்டு & வணக்கம் மாமா",
+        tasks: [
+          { id: "w10_t", cat: "topic", text: "பாடநூல் பக்கம் 22-23" },
+          { id: "w10_o", cat: "outcomes", text: "கற்றல்: 'மாமா', 'மாமி', 'நன்றி', 'வணக்கம்' அறிதல்; 'ம்', 'ய்', 'ர்' எழுதுதல்" },
+          { id: "w10_c", cat: "class", text: "வகுப்பு: புத்தாண்டு வாழ்த்து கூறுதல்; பயிற்சி நூல் பக்கம் 32" },
+          { id: "w10_h", cat: "hw", text: "வீட்டுப்பாடம் (15 நிமிடம்): வீட்டில் உள்ளவர்களுக்கு 'நன்றி' சொல்லப் பழகுதல்" }
+        ]
+      },
+      {
+        id: "w11", num: "வாரம் 11", title: "சந்திரன்",
+        tasks: [
+          { id: "w11_t", cat: "topic", text: "பாடநூல் பக்கம் 24-25" },
+          { id: "w11_o", cat: "outcomes", text: "கற்றல்: 'சந்திரன்', 'மேகம்', 'வானில்' சொற்கள்; 'ல்', 'வ்', 'ழ்' எழுதுதல்" },
+          { id: "w11_c", cat: "class", text: "வகுப்பு: 'நிலா நிலா ஓடி வா' பாடல்; பயிற்சி நூல் பக் 37" },
+          { id: "w11_h", cat: "hw", text: "வீட்டுப்பாடம் (15 நிமிடம்): இரவில் வானத்தைப் பார்த்து 'சந்திரன்' எனக் கூறுதல்" }
+        ]
+      },
+      {
+        id: "w12", num: "வாரம் 12", title: "பூ, இலை, செடி",
+        tasks: [
+          { id: "w12_t", cat: "topic", text: "பாடநூல் பக்கம் 26-27" },
+          { id: "w12_o", cat: "outcomes", text: "கற்றல்: செடியின் பாகங்கள் (பூ, இலை, கொடி); 'ள்', 'ற்', 'ன்' எழுதுதல்" },
+          { id: "w12_c", cat: "class", text: "வகுப்பு: உண்மையான செடியைக் கொண்டு பாகங்களைக் காட்டுதல்" },
+          { id: "w12_h", cat: "hw", text: "வீட்டுப்பாடம் (15 நிமிடம்): பூ மற்றும் இலை வரைந்து வண்ணம் தீட்டுதல்" }
+        ]
+      },
+      {
+        id: "w13", num: "வாரம் 13", title: "பூக்கள்",
+        tasks: [
+          { id: "w13_t", cat: "topic", text: "பாடநூல் பக்கம் 28-29" },
+          { id: "w13_o", cat: "outcomes", text: "கற்றல்: நிறங்கள் (சிவப்பு, மஞ்சள், வெள்ளை); பன்மை; உயிர்மெய் 'க, ங, ச' அறிதல்" },
+          { id: "w13_c", cat: "class", text: "வகுப்பு: பூக்களின் நிறங்களைக் கண்டறிதல்; பயிற்சி நூல் பக் 40" },
+          { id: "w13_h", cat: "hw", text: "வீட்டுப்பாடம் (15 நிமிடம்): 'மஞ்சள்', 'சிவப்பு' சொற்களைப் பார்த்து எழுதுதல்" }
+        ]
+      },
+      {
+        id: "w14", num: "வாரம் 14", title: "மாமரம்",
+        tasks: [
+          { id: "w14_t", cat: "topic", text: "பாடநூல் பக்கம் 30-31" },
+          { id: "w14_o", cat: "outcomes", text: "கற்றல்: சுவைகள் (இனிப்பு, புளிப்பு); 'ஞ, ட, ண' அறிதல்" },
+          { id: "w14_c", cat: "class", text: "வகுப்பு: எலுமிச்சை மற்றும் இனிப்பைச் சுவைத்துப் பார்த்து உணர்தல்" },
+          { id: "w14_h", cat: "hw", text: "வீட்டுப்பாடம் (15 நிமிடம்): சாப்பிடும்போது 'இனிப்பு' அல்லது 'புளிப்பு' என்று தமிழில் கூறுதல்" }
+        ]
+      },
+      {
+        id: "w15", num: "வாரம் 15", title: "பழங்கள்",
+        tasks: [
+          { id: "w15_t", cat: "topic", text: "பாடநூல் பக்கம் 32-33" },
+          { id: "w15_o", cat: "outcomes", text: "கற்றல்: வாழைப்பழம், திராட்சை, அன்னாசி; 'த, ந, ப' அறிதல்" },
+          { id: "w15_c", cat: "class", text: "வகுப்பு: பழங்களின் படங்களைக் காட்டிப் பெயர் சொல்லுதல்" },
+          { id: "w15_h", cat: "hw", text: "வீட்டுப்பாடம் (15 நிமிடம்): பிடித்த பழத்தை வரைந்து பெயரை எழுத முயற்சி செய்தல்" }
+        ]
+      },
+      {
+        id: "w16", num: "வாரம் 16", title: "பறவைகள், பூச்சிகள்",
+        tasks: [
+          { id: "w16_t", cat: "topic", text: "பாடநூல் பக்கம் 34-35" },
+          { id: "w16_o", cat: "outcomes", text: "கற்றல்: பறவை, பூச்சி, சிறகு, மயில், ஈ; 'ம, ய, ர' அறிதல்" },
+          { id: "w16_c", cat: "class", text: "வகுப்பு: 'சின்னச் சின்ன மைனா' பாடல் பாடுதல்; பயிற்சி நூல் பக் 48" },
+          { id: "w16_h", cat: "hw", text: "வீட்டுப்பாடம் (15 நிமிடம்): ம, ய, ர எழுத்துகளை 5 முறை எழுதுதல்" }
+        ]
+      },
+      {
+        id: "w17", num: "வாரம் 17", title: "வீட்டு மிருகங்கள்",
+        tasks: [
+          { id: "w17_t", cat: "topic", text: "பாடநூல் பக்கம் 36" },
+          { id: "w17_o", cat: "outcomes", text: "கற்றல்: நாய், பூனை, குதிரை மற்றும் ஒலிகள்; 'ல, வ, ழ' அறிதல்" },
+          { id: "w17_c", cat: "class", text: "வகுப்பு: 'எங்கள் வீட்டுப் பூனை' பாடல்; ஒலிகளை எழுப்புதல்" },
+          { id: "w17_h", cat: "hw", text: "வீட்டுப்பாடம் (15 நிமிடம்): நாய் மற்றும் பூனை ஒலிகளை பெற்றோருக்கு எழுப்பிக் காட்டுதல்" }
+        ]
+      },
+      {
+        id: "w18", num: "வாரம் 18", title: "📊 அரையாண்டு மதிப்பீடு (Mid-Year Assessment)",
+        tasks: [
+          { id: "w18_t", cat: "special", text: "தவணை 1 & 2 முழுமையான மதிப்பீடு" },
+          { id: "w18_c", cat: "class", text: "வகுப்பு: 20 நிமிடம் எழுத்துத் தேர்வு; வாய்மொழித் தேர்வு" },
+          { id: "w18_h", cat: "hw", text: "தேர்வு முடிந்தது — மாணவர்களுக்கு ஓய்வு" }
+        ]
+      }
+    ]
+  },
+  {
+    term: 3,
+    termLabel: "தவணை 3 (Term 3)",
+    termColor: "#145A32",
+    weeks: [
+      {
+        id: "w19", num: "வாரம் 19", title: "காட்டு மிருகங்கள்",
+        tasks: [
+          { id: "w19_t", cat: "topic", text: "பாடநூல் பக்கம் 37" },
+          { id: "w19_o", cat: "outcomes", text: "கற்றல்: சிங்கம், யானை, கங்காரு; 'ள, ற, ன' அறிதல்" },
+          { id: "w19_c", cat: "class", text: "வகுப்பு: காட்டு vs வீட்டு மிருகம் பிரித்தறிதல்; பயிற்சி நூல் பக் 53" },
+          { id: "w19_h", cat: "hw", text: "வீட்டுப்பாடம் (15 நிமிடம்): Quizlet செயலியில் காட்டு மிருகங்கள் பயிற்சி" }
+        ]
+      },
+      {
+        id: "w20", num: "வாரம் 20", title: "என் உடல்",
+        tasks: [
+          { id: "w20_t", cat: "topic", text: "பாடநூல் பக்கம் 38" },
+          { id: "w20_o", cat: "outcomes", text: "கற்றல்: உடல் உறுப்புகள் (தலை, கை, கால்) அறிதல்" },
+          { id: "w20_c", cat: "class", text: "வகுப்பு: உடலைத் தொட்டுப் பெயர் சொல்லும் விளையாட்டு" },
+          { id: "w20_h", cat: "hw", text: "வீட்டுப்பாடம் (15 நிமிடம்): 'தலை, கை, கால்' எனத் தமிழில் சொல்லிக்கொண்டே தொட்டுக் காட்டுதல்" }
+        ]
+      },
+      {
+        id: "w21", num: "வாரம் 21", title: "என் உடல் — செயல்கள்",
+        tasks: [
+          { id: "w21_t", cat: "topic", text: "பாடநூல் பக்கம் 39" },
+          { id: "w21_o", cat: "outcomes", text: "கற்றல்: நட, ஓடு, அடி, எழுது போன்ற செயல் வினைகள்" },
+          { id: "w21_c", cat: "class", text: "வகுப்பு: செயல்களை நடித்துக் காட்டுதல்" },
+          { id: "w21_h", cat: "hw", text: "வீட்டுப்பாடம் (15 நிமிடம்): ஓடும் மற்றும் எழுதும் படங்களை வரைதல்" }
+        ]
+      },
+      {
+        id: "w22", num: "வாரம் 22", title: "கண், காது, மூக்கு",
+        tasks: [
+          { id: "w22_t", cat: "topic", text: "பாடநூல் பக்கம் 40-41" },
+          { id: "w22_o", cat: "outcomes", text: "கற்றல்: முக உறுப்புகள் (கண், காது, மூக்கு, வாய்)" },
+          { id: "w22_c", cat: "class", text: "வகுப்பு: 'கண்ணால் பார்', 'காதால் கேள்' எனச் செயல் விளக்கம்" },
+          { id: "w22_h", cat: "hw", text: "வீட்டுப்பாடம் (15 நிமிடம்): 'கண்', 'காது' சொற்களைப் பார்த்து எழுதுதல்" }
+        ]
+      },
+      {
+        id: "w23", num: "வாரம் 23", title: "அறியும் முறைகள்",
+        tasks: [
+          { id: "w23_t", cat: "topic", text: "பாடநூல் பக்கம் 42-43" },
+          { id: "w23_o", cat: "outcomes", text: "கற்றல்: ஐம்புலன்கள் (பார்த்தல், கேட்டல், மணத்தல், சுவைத்தல், தொடுதல்)" },
+          { id: "w23_c", cat: "class", text: "வகுப்பு: கண்களை மூடிப் பொருள்களைத் தொட்டு உணரும் விளையாட்டு" },
+          { id: "w23_h", cat: "hw", text: "வீட்டுப்பாடம் (15 நிமிடம்): பூக்களை முகர்ந்து 'மணத்தல்' எனத் தமிழில் கூறுதல்" }
+        ]
+      },
+      {
+        id: "w24", num: "வாரம் 24", title: "வீட்டுப் பொருள்கள்",
+        tasks: [
+          { id: "w24_t", cat: "topic", text: "பாடநூல் பக்கம் 44-45" },
+          { id: "w24_o", cat: "outcomes", text: "கற்றல்: மேசை, கட்டில், கண்ணாடி அறிதல்" },
+          { id: "w24_c", cat: "class", text: "வகுப்பு: பொருள்களைச் சுட்டிக்காட்டி 'என்ன இருக்கிறது?' எனக் கேட்டல்" },
+          { id: "w24_h", cat: "hw", text: "வீட்டுப்பாடம் (15 நிமிடம்): வீட்டின் 'கட்டில்' படத்தை வரைதல்" }
+        ]
+      },
+      {
+        id: "w25", num: "வாரம் 25", title: "சமையல் அறைப் பொருள்கள்",
+        tasks: [
+          { id: "w25_t", cat: "topic", text: "பாடநூல் பக்கம் 46-47" },
+          { id: "w25_o", cat: "outcomes", text: "கற்றல்: கத்தி, கரண்டி, முள்ளுக்கரண்டி; வெட்டு, அள்ளி எடு போன்ற வினைகள்" },
+          { id: "w25_c", cat: "class", text: "வகுப்பு: கரண்டியால் சாப்பிடுவது போல நடித்துக் காட்டுதல்" },
+          { id: "w25_h", cat: "hw", text: "வீட்டுப்பாடம் (15 நிமிடம்): சாப்பிடும்போது பெற்றோரிடம் 'கரண்டி' எனக் கேட்டுப் பெறுதல்" }
+        ]
+      },
+      {
+        id: "w26", num: "வாரம் 26", title: "விளக்கு, மின்விசிறி",
+        tasks: [
+          { id: "w26_t", cat: "topic", text: "பாடநூல் பக்கம் 48-49" },
+          { id: "w26_o", cat: "outcomes", text: "கற்றல்: மின்விளக்கு, குத்துவிளக்கு, மின்விசிறி மற்றும் பயன்கள்" },
+          { id: "w26_c", cat: "class", text: "வகுப்பு: பொருள்களையும் பயன்களையும் இணைத்தல் (பக் 66-67)" },
+          { id: "w26_h", cat: "hw", text: "வீட்டுப்பாடம் (15 நிமிடம்): 'விளக்கு' என்ற சொல்லை 3 முறை எழுதுதல்" }
+        ]
+      },
+      {
+        id: "w27", num: "வாரம் 27", title: "📝 தவணை 3 மீட்டல் (Revision Week)",
+        tasks: [
+          { id: "w27_t", cat: "topic", text: "மீட்டல் வாரங்கள் 19–26" },
+          { id: "w27_o", cat: "outcomes", text: "கற்றல்: உடல் உறுப்புகள், விலங்குகள், வீட்டின் பொருள்கள் மீள்பார்வை" },
+          { id: "w27_c", cat: "class", text: "வகுப்பு: பயிற்சி நூலில் 'மீட்டற் பயிற்சி 3' (பக் 60-61) நிறைவு செய்தல்" },
+          { id: "w27_h", cat: "hw", text: "வீட்டுப்பாடம்: வீட்டுப் பொருள்களைத் தமிழில் சொல்லிப் பழகுதல்" }
+        ]
+      }
+    ]
+  },
+  {
+    term: 4,
+    termLabel: "தவணை 4 (Term 4)",
+    termColor: "#4A235A",
+    weeks: [
+      {
+        id: "w28", num: "வாரம் 28", title: "🪔 தீபாவளிப் பண்டிகை",
+        tasks: [
+          { id: "w28_t", cat: "special", text: "சிறப்புப் பண்பாட்டு வகுப்பு" },
+          { id: "w28_o", cat: "outcomes", text: "கற்றல்: தீபாவளி, இனிப்பு, புத்தாடை, பட்டாசு சொற்கள்" },
+          { id: "w28_c", cat: "class", text: "வகுப்பு: 'தீபாவளி நல்வாழ்த்துக்கள்' வாழ்த்து அட்டை தயாரித்தல்" },
+          { id: "w28_h", cat: "hw", text: "வீட்டுப்பாடம் (15 நிமிடம்): வாழ்த்து அட்டையைக் குடும்பத்தினருக்கு வழங்குதல்" }
+        ]
+      },
+      {
+        id: "w29", num: "வாரம் 29", title: "வார நாள்கள்",
+        tasks: [
+          { id: "w29_t", cat: "topic", text: "பாடநூல் பக்கம் 50" },
+          { id: "w29_o", cat: "outcomes", text: "கற்றல்: ஞாயிறு முதல் சனி வரை 7 நாள்கள்" },
+          { id: "w29_c", cat: "class", text: "வகுப்பு: வார நாள்கள் பாடலைப் பாடுதல்; பயிற்சி நூல் பக் 68-69" },
+          { id: "w29_h", cat: "hw", text: "வீட்டுப்பாடம் (15 நிமிடம்): பெற்றோரிடம் 'திங்கள்' என்பதைத் தமிழில் கூறுதல்" }
+        ]
+      },
+      {
+        id: "w30", num: "வாரம் 30", title: "இன்று, நேற்று, நாளை",
+        tasks: [
+          { id: "w30_t", cat: "topic", text: "பாடநூல் பக்கம் 51" },
+          { id: "w30_o", cat: "outcomes", text: "கற்றல்: இன்று, நேற்று, நாளை — காலக் குறியீடுகள்" },
+          { id: "w30_c", cat: "class", text: "வகுப்பு: காலண்டர் அட்டையைக் கொண்டு நாள்களை நகர்த்திப் பழகுதல்" },
+          { id: "w30_h", cat: "hw", text: "வீட்டுப்பாடம் (15 நிமிடம்): Kahoot செயலியில் இன்று/நாளை வினாடி வினா" }
+        ]
+      },
+      {
+        id: "w31", num: "வாரம் 31", title: "காலை நேரம்",
+        tasks: [
+          { id: "w31_t", cat: "topic", text: "பாடநூல் பக்கம் 52" },
+          { id: "w31_o", cat: "outcomes", text: "கற்றல்: காலை, சூரியன், ஒளி, பகல் சொற்கள்" },
+          { id: "w31_c", cat: "class", text: "வகுப்பு: 'சூரியன் கிழக்கில் எழும்' எனச் செயல் மூலம் விளக்குதல்" },
+          { id: "w31_h", cat: "hw", text: "வீட்டுப்பாடம் (15 நிமிடம்): 'சூரியன்' படத்தை வரைந்து மஞ்சள் வண்ணம் தீட்டுதல்" }
+        ]
+      },
+      {
+        id: "w32", num: "வாரம் 32", title: "மாலை நேரம்",
+        tasks: [
+          { id: "w32_t", cat: "topic", text: "பாடநூல் பக்கம் 53" },
+          { id: "w32_o", cat: "outcomes", text: "கற்றல்: மாலை, இரவு, இருள், மேற்கு; எதிர்ச்சொற்கள்" },
+          { id: "w32_c", cat: "class", text: "வகுப்பு: பகல் மற்றும் இரவுப் படங்களை வகைப்படுத்துதல்; பயிற்சி நூல் பக் 72" },
+          { id: "w32_h", cat: "hw", text: "வீட்டுப்பாடம் (15 நிமிடம்): இரவில் சந்திரன்/இருளைப் பார்த்து 'இரவு' எனக் கூறுதல்" }
+        ]
+      },
+      {
+        id: "w33", num: "வாரம் 33", title: "எங்கள் வீட்டுப் பூனை (பாடல் மீட்டல்)",
+        tasks: [
+          { id: "w33_t", cat: "topic", text: "பாடநூல் பக்கம் 57" },
+          { id: "w33_o", cat: "outcomes", text: "கற்றல்: விலங்குகள் மற்றும் உடல் உறுப்புகளைப் பாடலின் மூலம் மீட்டல்" },
+          { id: "w33_c", cat: "class", text: "வகுப்பு: 'எங்கள் வீட்டுப் பூனை' பாடலை அனைவரும் இணைந்து பாடுதல்" },
+          { id: "w33_h", cat: "hw", text: "வீட்டுப்பாடம் (15 நிமிடம்): பந்துடன் விளையாடும் பூனையின் படத்தை வரைதல்" }
+        ]
+      },
+      {
+        id: "w34", num: "வாரம் 34", title: "அம்மாவின் அன்பு (பாடல் மீட்டல்)",
+        tasks: [
+          { id: "w34_t", cat: "topic", text: "பாடநூல் பக்கம் 59" },
+          { id: "w34_o", cat: "outcomes", text: "கற்றல்: குடும்ப உறவுகள், அன்பு — மீள்பார்வை" },
+          { id: "w34_c", cat: "class", text: "வகுப்பு: 'அம்மாவின் அன்பு' பாடலைக் கேட்டல்; எழுத்துகளை மீட்டல்" },
+          { id: "w34_h", cat: "hw", text: "வீட்டுப்பாடம் (15 நிமிடம்): அ முதல் ஒள வரை உயிரெழுத்துகளை இறுதியாக ஒருமுறை எழுதுதல்" }
+        ]
+      },
+      {
+        id: "w35", num: "வாரம் 35", title: "📊 ஆண்டு இறுதி மதிப்பீடு (End-of-Year Assessment)",
+        tasks: [
+          { id: "w35_t", cat: "special", text: "ஆண்டு 1 முழுவதும் — இறுதி மதிப்பீடு" },
+          { id: "w35_c", cat: "class", text: "வகுப்பு: இறுதி எழுத்து மற்றும் வாய்மொழித் தேர்வுகள்; பாராட்டுச் சான்றிதழ் வழங்குதல்" },
+          { id: "w35_h", cat: "hw", text: "ஆண்டு 1 வெற்றிகரமாக முடிந்தது — பள்ளி விடுமுறையை மகிழ்ச்சியாகக் கொண்டாடுங்கள்! 🎉" }
+        ]
+      }
+    ]
+  }
+];
+
+const CAT_LABELS = {
+  topic: { label: "பாடநூல்", cls: "cat-topic" },
+  outcomes: { label: "கற்றல்", cls: "cat-outcomes" },
+  class: { label: "வகுப்பு", cls: "cat-class" },
+  hw: { label: "வீட்டுப்பாடம்", cls: "cat-hw" },
+  special: { label: "சிறப்பு", cls: "cat-special" }
+};
+
+let state = {};
+let teacherName = "";
+
+function getStorageKey() {
+  const name = teacherName.trim().toLowerCase().replace(/\s+/g, "_") || "default";
+  return "mtsc_checklist_" + name;
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(getStorageKey());
+    return raw ? JSON.parse(raw) : {};
+  } catch(e) { return {}; }
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(getStorageKey(), JSON.stringify(state));
+  } catch(e) {}
+}
+
+function getTotals() {
+  let total = 0, done = 0;
+  CURRICULUM.forEach(term => term.weeks.forEach(w => w.tasks.forEach(t => {
+    total++;
+    if (state[t.id]) done++;
+  })));
+  return { total, done };
+}
+
+function updateProgress() {
+  const { total, done } = getTotals();
+  const pct = total ? Math.round(done / total * 100) : 0;
+  document.getElementById("progress-fill").style.width = pct + "%";
+  document.getElementById("progress-pct").textContent = pct + "%";
+  document.getElementById("progress-label").textContent = done + " of " + total + " tasks complete";
+}
+
+function getWeekDone(week) {
+  return week.tasks.every(t => state[t.id]);
+}
+
+function getTermStats(term) {
+  let total = 0, done = 0;
+  term.weeks.forEach(w => w.tasks.forEach(t => { total++; if (state[t.id]) done++; }));
+  return { total, done };
+}
+
+function toggleTask(taskId, weekId) {
+  state[taskId] = !state[taskId];
+  saveState();
+  updateTaskUI(taskId);
+  updateWeekUI(weekId);
+  updateProgress();
+  updateTermStats();
+}
+
+function updateTaskUI(taskId) {
+  const row = document.querySelector(`[data-task="${taskId}"]`);
+  if (!row) return;
+  row.classList.toggle("checked", !!state[taskId]);
+}
+
+function updateWeekUI(weekId) {
+  const card = document.querySelector(`[data-week="${weekId}"]`);
+  if (!card) return;
+  const week = CURRICULUM.flatMap(t => t.weeks).find(w => w.id === weekId);
+  if (!week) return;
+  const done = getWeekDone(week);
+  card.classList.toggle("all-done", done);
+  const titleEl = card.querySelector(".week-title");
+  if (titleEl) titleEl.classList.toggle("done", done);
+  const meta = card.querySelector(".week-meta");
+  if (meta) {
+    const checked = week.tasks.filter(t => state[t.id]).length;
+    meta.textContent = checked + "/" + week.tasks.length;
+  }
+}
+
+function updateTermStats() {
+  CURRICULUM.forEach(term => {
+    const el = document.getElementById("term-stats-" + term.term);
+    if (!el) return;
+    const { total, done } = getTermStats(term);
+    el.textContent = done + "/" + total + " done";
+  });
+}
+
+function toggleWeek(weekId) {
+  const card = document.querySelector(`[data-week="${weekId}"]`);
+  if (card) card.classList.toggle("open");
+}
+
+function resetAll() {
+  if (!confirm("Reset all checkboxes for " + (teacherName || "this teacher") + "?")) return;
+  state = {};
+  saveState();
+  document.querySelectorAll(".task-row").forEach(r => r.classList.remove("checked"));
+  document.querySelectorAll(".week-card").forEach(c => c.classList.remove("all-done"));
+  document.querySelectorAll(".week-title").forEach(t => t.classList.remove("done"));
+  updateProgress();
+  updateTermStats();
+  document.querySelectorAll(".week-meta").forEach(el => {
+    const weekId = el.closest(".week-card")?.dataset?.week;
+    if (!weekId) return;
+    const week = CURRICULUM.flatMap(t => t.weeks).find(w => w.id === weekId);
+    if (week) el.textContent = "0/" + week.tasks.length;
+  });
+}
+
+function renderAll() {
+  const container = document.getElementById("main-content");
+  container.innerHTML = "";
+
+  const shareNote = document.createElement("div");
+  shareNote.className = "share-note";
+  shareNote.innerHTML = `<span class="share-note-icon">💡</span><span>Enter your name above — your progress is saved automatically in this browser. To share with another teacher, send them this page link and ask them to enter their name to track their own progress independently.</span>`;
+  container.appendChild(shareNote);
+
+  CURRICULUM.forEach(term => {
+    const block = document.createElement("div");
+    block.className = "term-block";
+
+    const stats = getTermStats(term);
+    block.innerHTML = `
+      <div class="term-header">
+        <span class="term-badge" style="background:${term.termColor}">${term.termLabel}</span>
+        <span class="term-progress-text" id="term-stats-${term.term}">${stats.done}/${stats.total} done</span>
+      </div>
+    `;
+
+    term.weeks.forEach(week => {
+      const done = getWeekDone(week);
+      const checked = week.tasks.filter(t => state[t.id]).length;
+
+      const card = document.createElement("div");
+      card.className = "week-card" + (done ? " all-done" : "");
+      card.dataset.week = week.id;
+
+      card.innerHTML = `
+        <div class="week-header" onclick="toggleWeek('${week.id}')">
+          <span class="week-number" style="background:${term.termColor}">${week.num}</span>
+          <span class="week-title${done ? " done" : ""}">${week.title}</span>
+          <span class="week-meta">${checked}/${week.tasks.length}</span>
+          <span class="week-chevron">▼</span>
+        </div>
+        <div class="week-body">
+          ${week.tasks.map(t => `
+            <div class="task-row${state[t.id] ? " checked" : ""}" data-task="${t.id}" onclick="toggleTask('${t.id}', '${week.id}')">
+              <div class="task-check"><span class="task-check-mark">✓</span></div>
+              <span class="task-text">${t.text}</span>
+              <span class="task-category ${CAT_LABELS[t.cat].cls}">${CAT_LABELS[t.cat].label}</span>
+            </div>
+          `).join("")}
+        </div>
+      `;
+      block.appendChild(card);
+    });
+
+    container.appendChild(block);
+  });
+}
+
+function onTeacherNameChange() {
+  const input = document.getElementById("teacher-name");
+  const greeting = document.getElementById("teacher-greeting");
+  teacherName = input.value.trim();
+
+  if (teacherName) {
+    greeting.textContent = "வணக்கம், " + teacherName + "! 🙏";
+    greeting.style.display = "inline";
+  } else {
+    greeting.style.display = "none";
+  }
+
+  state = loadState();
+  renderAll();
+  updateProgress();
+}
+
+document.getElementById("teacher-name").addEventListener("input", onTeacherNameChange);
+
+const savedName = Object.keys(localStorage)
+  .filter(k => k.startsWith("mtsc_checklist_") && k !== "mtsc_checklist_default")
+  .map(k => k.replace("mtsc_checklist_", "").replace(/_/g, " "))
+  [0] || "";
+
+if (savedName) {
+  document.getElementById("teacher-name").value = savedName;
+  teacherName = savedName;
+  const greeting = document.getElementById("teacher-greeting");
+  greeting.textContent = "வணக்கம், " + savedName + "! 🙏";
+  greeting.style.display = "inline";
+}
+
+state = loadState();
+renderAll();
+updateProgress();
+</script>
+</body>
+</html>
